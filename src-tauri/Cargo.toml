@@ -1,0 +1,30 @@
+[package]
+name = "steamdrop"
+version = "1.0.0"
+edition = "2024"
+
+[build-dependencies]
+tauri-build = { version = "2", features = [] }
+
+[dependencies]
+tauri = { version = "2", features = ["tray-icon"] }
+tauri-plugin-dialog = "2"
+serde_json = "1"
+rfd = { version = "0.18.0", default-features = false }
+sha2 = "0.11.3"
+steamworks = "0.13.1"
+steamworks-sys = "0.13.0"
+tauri-plugin-autostart = "2"
+tauri-plugin-single-instance = "2"
+
+[profile.release]
+opt-level = "z"
+lto = true
+codegen-units = 1
+panic = "abort"
+strip = true
+
+[target."cfg(windows)".dependencies]
+windows = { version = "0.62", features = ["Foundation", "Data_Xml_Dom", "UI_Notifications"] }
+windows-registry = "0.6"
+clipboard-win = "5"

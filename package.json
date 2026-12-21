@@ -1,0 +1,26 @@
+{
+  "name": "steamdrop",
+  "private": true,
+  "version": "1.0.0",
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "tauri": "tauri",
+    "release": "node scripts/release.mjs"
+  },
+  "dependencies": {
+    "@lucide/svelte": "^1.91.0",
+    "@tauri-apps/api": "^2.13.0",
+    "@tauri-apps/plugin-autostart": "^2.7.0",
+    "@tauri-apps/plugin-dialog": "^2.9.0"
+  },
+  "devDependencies": {
+    "@sveltejs/vite-plugin-svelte": "^7.3.3",
+    "@tailwindcss/vite": "^4.3.5",
+    "@tauri-apps/cli": "^2.13.1",
+    "svelte": "^5.61.0",
+    "tailwindcss": "^4.3.5",
+    "vite": "^8.4.3"
+  }
+}

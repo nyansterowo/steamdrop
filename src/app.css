@@ -1,0 +1,70 @@
+@import "tailwindcss";
+
+@theme {
+  --color-bg: #000000;
+  --color-side: #0a0a0b;
+  --color-card: #141416;
+  --color-card-hi: #1d1d20;
+  --color-line: #27272b;
+  --color-track: #222226;
+  --color-fg: #ededee;
+  --color-muted: #8c8c94;
+  --color-accent: #ffffff;
+  --color-accent-hi: #dedee2;
+  --color-accent-dim: #26262a;
+  --color-ok: #3ddc84;
+  --color-bad: #ff6370;
+  --color-ink: #ffffff;
+  --color-on-dim: #6e6e76;
+  --font-sans: "Segoe UI Variable Text", "Segoe UI", system-ui, sans-serif;
+  --color-on-accent: #000000;
+}
+
+:root {
+  color-scheme: dark;
+}
+
+:root[data-theme="light"] {
+  color-scheme: light;
+  --color-bg: #f5f6f9;
+  --color-side: #eceef3;
+  --color-card: #ffffff;
+  --color-card-hi: #eef0f5;
+  --color-line: #dcdfe7;
+  --color-track: #e3e6ee;
+  --color-fg: #171a21;
+  --color-muted: #687083;
+  --color-accent: #111114;
+  --color-accent-hi: #2e2e33;
+  --color-accent-dim: #dcdee4;
+  --color-ok: #17a057;
+  --color-bad: #e5484d;
+  --color-ink: #000000;
+  --color-on-dim: #9a9fab;
+  --color-on-accent: #ffffff;
+}
+
+@layer base {
+  html,
+  body,
+  #app {
+    height: 100%;
+  }
+
+  body {
+    @apply bg-bg text-fg font-sans text-[15px] leading-snug antialiased overflow-hidden select-none;
+  }
+
+  button {
+    @apply cursor-pointer;
+  }
+}
+
+@layer utilities {
+  .scroll-thin {
+    scrollbar-width: none;
+  }
+  .scroll-thin::-webkit-scrollbar {
+    display: none;
+  }
+}

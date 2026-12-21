@@ -1,0 +1,62 @@
+{
+  "$schema": "https://schema.tauri.app/config/2",
+  "productName": "SteamDrop",
+  "version": "1.0.0",
+  "identifier": "app.steamdrop",
+  "build": {
+    "beforeDevCommand": "npm run dev",
+    "devUrl": "http://localhost:1420",
+    "beforeBuildCommand": "npm run build",
+    "frontendDist": "../dist"
+  },
+  "app": {
+    "windows": [
+      {
+        "label": "main",
+        "title": "SteamDrop",
+        "visible": false,
+        "width": 1290,
+        "height": 845,
+        "minWidth": 760,
+        "minHeight": 520,
+        "theme": "Dark",
+        "backgroundColor": "#000000",
+        "dragDropEnabled": true,
+        "decorations": false,
+        "shadow": true
+      }
+    ],
+    "security": {
+      "csp": null
+    }
+  },
+  "bundle": {
+    "active": true,
+    "targets": [
+      "nsis"
+    ],
+    "icon": [
+      "icons/icon.ico"
+    ],
+    "publisher": "SteamDrop",
+    "shortDescription": "Send files to Steam friends",
+    "resources": {
+      "steam_api64.dll": "steam_api64.dll"
+    },
+    "windows": {
+      "nsis": {
+        "installMode": "currentUser",
+        "languages": [
+          "Russian",
+          "English"
+        ],
+        "displayLanguageSelector": true,
+        "installerIcon": "icons/icon.ico",
+        "installerHooks": "nsis/hooks.nsh",
+        "template": "nsis/installer.nsi",
+        "sidebarImage": "nsis/sidebar.bmp",
+        "headerImage": "nsis/header.bmp"
+      }
+    }
+  }
+}
